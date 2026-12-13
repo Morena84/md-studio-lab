@@ -18,10 +18,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download Repo (SHA-256 Safe)
+        run: |
+          curl -fsSL "https://github.com/${{ github.repository }}/archive/refs/heads/main.zip" -o repo.zip
+          unzip -q repo.zip
+          rm repo.zip
+          shopt -s dotglob
+          mv *-main/* .
+          rmdir *-main
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
